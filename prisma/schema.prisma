@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model UserGeneration {
+  id             Int      @id @default(autoincrement())
+  userId         String
+  prompt         String   @db.VarChar(2048)
+  result         String   @db.VarChar(2048)
+  isCachedResult Boolean
+  successful     Boolean
+  createdAt      DateTime @default(now())
+
+  @@index([userId, successful, createdAt(sort: Desc), id(sort: Desc), isCachedResult], name: "user_generation_history_indx")
+  @@map("User_Generation")
+}

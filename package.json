@@ -2,13 +2,36 @@
   "name": "AppNation-Case",
   "version": "1.0.0",
   "description": "",
-  "main": "dist/index.js",
+  "main": "dist/server.js",
   "scripts": {
-    "build": "tsc"
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "tsx watch src/server.ts",
+    "test": "vitest run",
+    "i": "install"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@prisma/adapter-mariadb": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "redis": "^6.4.0",
+    "zod": "^4.6.7"
+  },
   "devDependencies": {
-    "typescript": "^6.0.3"
+    "@testcontainers/mysql": "^12.2.3",
+    "@testcontainers/redis": "^12.2.3",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.0.0",
+    "@types/supertest": "^7.2.1",
+    "prisma": "^7.10.1",
+    "supertest": "^7.3.2",
+    "testcontainers": "^12.2.3",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   },
   "private": true
 }
