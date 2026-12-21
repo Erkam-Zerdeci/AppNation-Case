@@ -5,6 +5,7 @@
 - **Database:** MySQL 8.0.0
 - **Redis:** 7-alpine
 - **Time Spent:** ~8 hours
+- **Setup:** Run docker compose --profile seed up to start the Docker containers with the seed script; seed data is generated in batches, with each batch recorded for the previous day at different timestamps.
 
 ## Quota Reservation Logic
 To protect quota under concurrent requests, I implemented Redis-based pre-generation quota reserving logic. Using a Lua script, quota is reserved atomically before generation completes, and if generation fails, the quota is refunded. Additionally, to avoid reserving quota for cached responses, quota reservation is performed *after* the cache check.
